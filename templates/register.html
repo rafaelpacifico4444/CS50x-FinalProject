@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block body %}
+    <div class="register_outer_div">
+        <div class="register_title">
+            <h1>Register</h1>
+        </div>
+        <div class="register_div">
+            {% if error %}
+                <p style="color: #FFFFFF;">{{ error }}</p>
+            {% endif %}
+            <form class="register_form" method="post" action="/register">
+                <input name="user_name" type="text" placeholder="Username">
+                <input name="password" id="password" type="text" placeholder="Password">
+                <input name="password_cf" id="password_cf" type="text" placeholder="Confirm password">
+                <button class="register_button" type="submit">Register</button>
+            </form>
+            <ul name="ul1" id="ul1">
+                <li class="areas" name="li1" id="li1">Numbers</li>
+                <li class="areas"  name="li2" id="li2">Uppercase letters</li>
+                <li class="areas"  name="li3" id="li3">Simbols</li>
+                <li class="areas"  name="li4" id="li4">at least 8 caracters</li>
+                <li class="areas2"  name="li5" id="li5">No dangerous simbols</li>
+            </ul>
+            <div>
+                <a class="register_a" href="/login">login</a>
+            </div>   
+        </div>
+    </div>      
+    <script src="{{ url_for('static', filename='register.js') }}"></script>
+{% endblock %}

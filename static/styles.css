@@ -1,0 +1,1140 @@
+/*------------------------
+MAIN CSS
+-------------------------*/
+body{
+    margin-top: 2em;
+    margin-left: 4em;
+    margin-right: 4em;
+    margin-bottom: 2em;
+
+    background-color: #E0E0E0;
+}
+
+header{
+    margin-top: 1em;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; 
+    grid-template-rows: minmax(50px, auto);
+    grid-template-areas: 
+        "box-h1 box-h2 box-h3";
+    gap: 4px;
+}
+
+main{
+    margin-top: 4em;
+    margin-bottom: 2em;
+}
+
+@media (max-width: 20em) { /*HEADER AND MAIN MEDIA*/
+
+    header{
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: minmax(40px, auto) minmax(20px, auto);
+        grid-template-areas: 
+            "box-h2 box-h2"
+            "box-h1 box-h3";
+        gap: 1em;
+    }
+
+    main{
+        margin-top: 1em;
+        margin-bottom: 4em;
+    }
+}
+    
+/*------------------------
+MAIN CSS FINISHED
+-------------------------*/
+
+
+
+/*------------------------
+LOGIN, REGISTER
+-------------------------*/
+
+.register_outer_div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.register_title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register_form {
+    width: 100%;
+    margin-bottom: 4px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.register_div {
+    width: 70%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #A51C30;
+    border-radius: 1em;
+    border: 16px solid #A51C30;
+}
+
+.register_button {
+    background-color: #fcb315;
+    color: rgb(74, 6, 6);
+    border-radius: 24px;
+    border: 4px solid transparent;
+}
+
+.areas {
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    color: #570D15;
+}
+
+.areas2 {
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    color: #17c473;
+}
+
+.register_a {
+    color: white;
+}
+
+/*------------------------
+LOGIN, REGISTER END
+-------------------------*/
+
+
+
+
+
+
+
+
+
+
+
+/*------------------------
+INDEX ONLY CSS
+-------------------------*/
+
+/*TOP DIV*/
+    .top_div_grid_img {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .top_div_img{
+        height: 75px;
+        width: auto;  
+        display: block;
+
+        background-color: #FFFFFF;
+        border: 8px solid #FFFFFF;
+        border-radius: 32px;
+    }
+
+    .top_div_text {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+
+        text-align: center;
+        background-color: #FFFFFF;
+        border: 8px solid #FFFFFF;
+        border-radius: 32px;
+        color: #313335;
+        font-size: clamp(1.5rem, 2vw, 1.8rem);
+    }
+
+    .top_div_grid_a {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .top_div_a {
+        text-decoration: none; /*tira o sublinhado*/
+        text-align: center;
+        background-color: #FFFFFF;
+        border: 8px solid #FFFFFF;
+        border-radius: 32px;
+        color: #313335;
+        font-size: clamp(0.9rem, 1.2vw, 1.2rem);
+    }
+
+
+/*MIDDLE DIV*/
+
+    .middle_div {
+        display: grid;
+        gap: 1em;
+        min-height: 1200px;
+        max-height: 1400px;
+
+        grid-template-columns: 1fr 1fr; 
+        grid-template-rows: 1fr 1fr 1.2fr;
+        grid-template-areas: 
+            "box-1 box-2"
+            "box-1 box-3"
+            "box-4 box-4";
+
+        background-color: #E0E0E0;
+    }
+    @media (max-width: 65em) { /*BODY and MIDDLE DIV*/
+        body{
+            margin-left: 1em;
+            margin-right: 1em;
+        }
+        .middle_div {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: minmax(500px, 1fr) minmax(350px, 1fr) minmax(450px, 1.2fr);
+            grid-template-areas: 
+                "box-1 box-1"
+                "box-3 box-2"
+                "box-4 box-4";
+        }
+    }
+    @media (max-width: 40em) {
+        body{
+            margin-left: 1em;
+            margin-right: 1em;
+        }
+
+        .middle_div {
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(3, minmax(400px, 1fr)) minmax(500px, 1.4fr);
+            grid-template-areas: 
+                "box-1"
+                "box-2"
+                "box-3"
+                "box-4";
+        }
+    }
+
+    .box {
+        flex-direction: column;
+        text-align: center;
+
+        background-color: #A51C30;
+        border-radius: 24px;
+        font-size: clamp(1.5rem, 2vw, 1.8rem);
+        color: white;
+    }
+
+
+    /*==========================*/
+    /*=========CALENDAR=========*/
+    /*==========================*/
+    .box_calendar_outer {
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        background-color: #A51C30;
+        border-radius: 24px;
+        font-size: clamp(1.5rem, 2vw, 1.8rem);
+        color: white;
+    }
+
+    .top_calendar_grid {
+        margin-top: 1em;
+        margin-left: 4px;
+        margin-right: 4px;
+        margin-bottom: 1em;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        text-align: center;
+        gap: 1em;
+    }
+
+    .top_calendar_button {
+        background-color: transparent;
+        border-radius: 16px;
+        border-color: transparent;
+    }
+
+    .top_calendar_img_div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .top_calendar_img {
+        height: 50px;
+        width: auto;  
+
+        background-color: #FFFFFF;
+        border: 4px solid #FFFFFF;
+        border-radius: 32px;
+    }
+
+    .calendar_div_hole_grid_content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+
+        overflow: hidden;
+    }
+
+    .calendar_hole_grid_content {
+        margin-right: 4px;
+        margin-left: 4px;
+        margin-bottom: 1em;
+
+        padding-right: 12px;
+
+        border-radius: 24px;
+
+        overflow-y: auto;
+        flex-grow: 1;
+
+        background: linear-gradient(
+            to bottom,
+            #570D15,   
+            #941323,   
+            #570D15    
+        );
+        background-attachment: fixed;
+    }
+
+    /*SCROLL BAR*/
+    .calendar_hole_grid_content::-webkit-scrollbar {
+        width: 4px; 
+        margin-right: 4px;
+    }
+
+    .calendar_hole_grid_content::-webkit-scrollbar-track {
+        background: transparent;
+
+        margin-top: 24px;    /* espaço no topo */
+        margin-bottom: 24px; /* espaço na base */
+
+    }
+
+    .calendar_hole_grid_content::-webkit-scrollbar-thumb {
+        background: #FFFFFF;
+        border-radius: 10px;
+    }
+
+    .calendar_hole_grid_content::-webkit-scrollbar-thumb:hover {
+        background: #FFFFFF;
+    }
+    /*END SCROLL BAR*/
+
+    .calendar_row_content {
+        margin-top: 1em;
+        margin-left: 4px;
+        margin-right: 1em;
+
+        display: grid;
+        grid-template-columns: 1fr 3fr;
+        gap: 1em;
+
+        overflow: auto;
+    }
+
+    .calendar_content_date {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        font-size: clamp(1rem, 1vw, 1.2rem);
+    }
+
+    .calendar_content_text {
+        display: grid;
+        grid-template-columns: 1fr 5fr 1fr;
+
+        background-color: #FFFFFF;
+        color: #313335;
+        font-size: clamp(1.1rem, 1.2vw, 1.3rem);
+        border-radius: 8px;
+        border: 6px solid #FFFFFF;
+
+        overflow-wrap: break-word;
+        word-break: break-word;     
+        hyphens: auto;             
+    
+        min-width: 0; 
+    }
+
+    .calendar_content_img {
+        grid-column: 1;
+
+        height: 40px;
+        width: auto;  
+        display: block;
+
+        background-color: #FFFFFF;
+        border: 4px solid #FFFFFF;
+        border-radius: 32px;
+    }
+
+    details{
+        grid-column: 2;
+        width: 100%;
+    }
+
+    summary{
+        list-style: none;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .delete_and_pin {
+        display: flex;
+        flex-direction: row; 
+        justify-content: space-evenly;
+        align-items: center;
+
+        flex-wrap: wrap;
+    }
+
+    .delete_and_pin_button {
+        background-color: #FFFFFF;
+        border-radius: 1em;
+        border: 8px solid #FFFFFF;
+    }
+    /*/////////////////*/
+    /*CALENDAR ADD HTML*/
+    /*/////////////////*/
+    .calendarHTML_header {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .calendarHTML_date_div {
+        grid-column: 2/3;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .calendarHTML_leave_form {
+        grid-column: 3/4;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .calendarHTML_leave_form button {
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    .calendarHTML_form_grid {
+        display: grid;
+        grid-template-rows: 1fr 2fr 1fr;
+        grid-template-columns: 1fr 6fr 1fr;
+    }
+
+    .calendarHTML_input_div {
+        grid-row: 1;
+        grid-column: 2/3;
+
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .calendarHTML_input_div input {
+        width: 100%;
+
+        border-color: transparent;
+    }
+
+
+    input[type="number"] {
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-color: transparent;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+    }
+
+    .calendarHTML_inputs {
+        grid-row: 1;
+        grid-column: 2/3;
+
+        width: 50%;
+        height: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    @media (max-width: 30em){
+        .calendarHTML_inputs {
+            width: 100%;
+        }
+    }
+
+    .calendarHTML_input1 {
+        border-top-left-radius: 16px;
+        border-bottom-left-radius: 16px;
+    }
+
+    .calendarHTML_input3 {
+        border-top-right-radius: 16px;
+        border-bottom-right-radius: 16px;
+    }
+
+    .calendarHTML_content_div {
+        grid-row: 2;
+        grid-column: 2/3;
+
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .calendarHTML_content_div textarea{
+        width: 100%;
+
+        border-color: transparent;
+    }
+
+    .calendarHTML_submit_div {
+        grid-row: 3;
+        grid-column: 2/3;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;        
+    }
+    /*END CALENDAR ADD HTML*/
+
+    /*==========================*/
+    /*=======END CALENDAR=======*/
+    /*==========================*/
+
+
+
+
+   
+    
+
+
+
+
+    /*==========================*/
+    /*==========GOALS!==========*/
+    /*==========================*/
+
+    .box_goals_outer {
+        height: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        overflow: hidden;
+
+        background-color: #A51C30;
+        border-radius: 24px;
+        color: white;
+    }
+
+    .goals_main_grid {
+        min-height: 0;
+
+        flex-grow: 1;
+
+        display: grid;
+        grid-template-columns: 5fr 1fr;
+        grid-template-rows: auto 1fr;  
+    }
+
+    .goals_top_header_div {
+        grid-row: 1;
+        grid-column: 1;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background-color: #A51C30;
+    }
+
+    .goals_top_header {
+        text-align: center;
+
+        font-size: clamp(1.8rem, 2.2vw, 2rem);
+    }
+
+    .goals_side_bar_div {
+        grid-row: 2 / 3;
+        grid-column: 2;
+
+        background-color: #A51C30;
+    }
+
+    .goals_content_div {
+        min-height: 0;
+
+        margin-left: 8px;
+        margin-right: 8px;
+        margin-bottom: 8px;
+
+        overflow: hidden;
+
+        grid-row: 2;
+        grid-column: 1;
+
+        border-top: 2px solid #FFFFFF;
+        border-right: 2px solid #FFFFFF;
+        border-radius: 24px;
+        background: linear-gradient(
+            to bottom,
+            #6B111A,   
+            #941323,   
+            #6B111A    
+        );
+    }
+
+    .goals_content_grid {
+        min-height: 0;
+
+        margin-top: 4px;
+        margin-left: 8px;
+        margin-right: 8px;
+        margin-bottom: 8px;
+
+        height: 100%;
+
+        display: grid;
+        grid-template-rows: auto 1fr;
+    }
+
+    .goals_content_input_box {
+        margin-bottom: 16px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .goals_content_input_box form {
+        width: 100%;
+    }
+
+    .goals_content_input_box_grid {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .goals_content_input_box_grid input {
+        min-width: 0;  
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .goals_content_input_box_grid button {
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    .goals_add_img {
+        height: 40px;
+        width: auto;  
+        display: block;
+
+        background-color: transparent;
+        border: 1px solid #A51C30;
+        border-radius: 8px;
+    }
+
+    .goals_content_info {
+        min-width: 0; 
+        min-height: 0;
+
+        padding-right: 8px;
+
+        overflow-y: auto; 
+
+        border-radius: 24px;
+
+        overflow-wrap: break-word;
+        word-break: break-word;     
+        hyphens: auto;          
+    }
+    /*SCROLL BAR*/
+    .goals_content_info::-webkit-scrollbar {
+        width: 4px; 
+        margin-right: 4px;
+    }
+
+    .goals_content_info::-webkit-scrollbar-track {
+        background: transparent;
+
+        margin-top: 24px;    /* espaço no topo */
+        margin-bottom: 24px; /* espaço na base */
+
+    }
+
+    .goals_content_info::-webkit-scrollbar-thumb {
+        background: #FFFFFF;
+        border-radius: 10px;
+    }
+
+    .goals_content_info::-webkit-scrollbar-thumb:hover {
+        background: #FFFFFF;
+    }
+    /*END SCROLL BAR*/
+
+    .goals_details {
+        margin-bottom: 16px;
+
+        background-color: #FFFFFF;
+        border-radius: 16px;
+        font-size: clamp(1.1rem, 1.1vw, 1.3rem);
+        color: #313335;
+    }
+
+    .goals_summary {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .goals_content_title {
+        margin-top: 4px;
+
+        color: #FFFFFF;
+        background-color: #A51C30;
+        border: 8px solid #A51C30;
+        border-radius: 16px;
+    }
+
+    .goals_content_content {
+        margin-left: 12px;
+        margin-right: 12px;
+        margin-bottom: 8px;
+    }
+
+    .goals_details_inner_div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        font-size: clamp(0.9rem, 1.2vw, 1.2rem);
+    }
+
+    .goals_details_inner_div_buttons {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-left: 2px;
+        margin-right: 2px;
+    }
+
+    .goals_details_inner_div_buttons input {
+        min-width: 0;  
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .goals_details_inner_div_buttons button {
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    .goals_content_edit_form {
+
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+    }
+
+    .goals_edit_button {
+        background-color: #FFFFFF;
+        border: 1px solid transparent;
+        border-radius: 8px;
+    }
+
+    .goals_button_img {
+        height: 30px;
+        width: auto;  
+        display: block;
+
+        background-color: transparent;
+        border-radius: 8px;
+    }
+
+
+    /*==========================*/
+    /*=========END GOALS========*/
+    /*==========================*/
+
+
+
+
+
+    /*==========================*/
+    /*============SAFE==========*/
+    /*==========================*/
+
+    /*FIRST INTERFACE*/
+    .safe_outer_div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+
+        border: 16px solid #FFFFFF;
+        border-radius: 40px;
+        overflow: hidden;
+
+        background-color: #A51C30;   
+    }
+
+    .safe_h2 {
+        color: white;
+
+        display: flex;
+        justify-content: center;
+    }
+
+    .safe_button {
+        margin-top: auto;
+        margin-bottom: auto;
+
+        background-color: #FFFFFF;
+        border: 16px solid #FFFFFF;
+        border-radius: 32px;
+    }
+
+    .safe_button_img {
+        height: 75px;
+        width: auto;  
+        display: block;
+    }
+
+    /*END SAFE*/
+
+    /*==========================*/
+    /*=========END SAFE=========*/
+    /*==========================*/
+
+
+
+
+
+    /*==========================*/
+    /*========TO REMEMBER=======*/
+    /*==========================*/
+
+    .box_remember_outer {
+        height: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        overflow: hidden;
+
+        background: linear-gradient(
+            to bottom,
+            #A51C30,   
+            #A51C30,   
+            #570D15    
+        );
+        background-attachment: fixed;
+        border-radius: 24px;
+        color: white;
+    }
+
+    .remember_main_grid {
+        min-height: 0;
+        flex-grow: 1;
+
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 5fr;
+    }
+
+
+    /*BUTTON CLICKED*/
+    .remember_top_grid_clicked {
+        margin-top: 20px;
+        margin-bottom: 10px;
+
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+
+        font-size: clamp(1.8rem, 2.2vw, 2rem);
+    }
+
+    .remember_clicked_form {
+        grid-column: 1/2;
+
+        margin-left: 4px;
+
+        display: flex;
+        flex-direction: row;
+        justify-content: left;
+        align-items: center;
+
+        gap: 8px;
+    }
+
+    .remember_add_clicked_button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .remember_add_clicked_button button {
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    .remember_add_clicked_input input{
+        min-width: 0;  
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+        font-size: clamp(1.4rem, 1.5vw, 1.5rem);
+
+        box-sizing: border-box;
+        border-color: transparent;
+        border-radius: 8px;
+    }
+
+    .remember_leave_button {
+        grid-column: 2/3;
+
+        margin-right: 8px;
+
+        display: flex;
+        justify-content: right;
+        align-items: center;
+    }
+
+    .remember_leave_form button{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        background-color: transparent;
+        border-color: transparent;            
+    }
+
+    .remember_leave_img {
+        height: 40px;
+        width: auto;  
+        display: block;
+
+        background-color: transparent;
+        border: 4px solid white;
+        border-radius: 8px;
+    }
+    /*END BUTTON CLICKED*/
+
+    /*BUTTON NOT CLICKED*/
+    .remember_top_grid {
+        margin-top: 4px;
+        margin-bottom: 20px;
+
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+
+        font-size: clamp(1.8rem, 2.2vw, 2rem);
+    }
+
+    .remember_top_grid_add {
+        grid-column: 1/2;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .remember_add_button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .remember_add_button button {
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    .remember_top_grid_title {
+        grid-column: 2/3;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+    }
+    /*END BUTTON NOT CLICKED*/
+
+    .remember_content_div {
+        grid-row: 2/3;
+
+        margin-bottom: 4px;
+        margin-left: 1em;
+        margin-right: 1em;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        display: flex;
+        flex-direction: row;
+        justify-content: left;
+        align-items: center;
+
+        gap: 2em;
+    }
+
+    .remember_content_div::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .remember_content_div::-webkit-scrollbar-track {
+        background: transparent;
+
+        margin-left: 24px;    /* espaço no topo */
+        margin-right: 24px; /* espaço na base */
+    }
+
+    .remember_content_div::-webkit-scrollbar-thumb {
+        background: #FFFFFF;
+        border-radius: 10px;
+    }
+
+    .remember_content_div::-webkit-scrollbar-thumb:hover {
+        background: #FFFFFF;
+    }
+
+    .remember_content_each_div_grid {
+        margin-bottom: 1em;
+
+        display: grid;
+        grid-template-rows: 2fr 8fr;
+
+        min-height: 80%;
+        min-width: 200px;
+        max-width: 300px;
+
+        background-color: white;
+
+        border-left: 6px solid #6B111A;
+        border-bottom: 6px solid #6B111A;
+        border-radius: 8px;
+        
+    }
+
+    .remember_pin_ench_box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background-color: white;
+        border-top-right-radius: 8px;
+        border-top-left-radius: 8px;
+    }
+
+    .remember_button_pin {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-color: transparent;
+        background-color: transparent;
+    }
+
+    .remember_pin_img {
+        height: 60px;
+        width: auto;  
+        display: block;
+
+        background-color: transparent;
+        border: 4px solid white;
+        border-radius: 8px;
+    }
+
+    .remember_content_each_box {
+        height: 100%;
+        max-width: 65ch;
+        margin: 0 auto;
+        padding: 0 1rem; 
+
+        grid-row: 2/3;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+
+        color: #313335;
+        background-color: #FFFFFF;
+
+        font-size: clamp(1.1rem, 1.2vw, 1.3rem);
+        border-bottom-right-radius: 8px;
+        border-bottom-left-radius: 8px;
+
+        overflow-wrap: break-word;
+        word-break: break-word;     
+        hyphens: auto;             
+    }
+    
+    /*==========================*/
+    /*========TO REMEMBER=======*/
+    /*==========================*/
+
+/*------------------------
+INDEX ONLY CSS FINISHED
+-------------------------*/

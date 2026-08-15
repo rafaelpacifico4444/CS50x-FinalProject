@@ -1,0 +1,8 @@
+USERS TABLE
+
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    user_name NUMERIC NOT NULL UNIQUE,
+    hash TEXT NOT NULL
+);
+CREATE INDEX index_users_name ON users (user_name);

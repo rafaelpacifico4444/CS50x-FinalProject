@@ -1,0 +1,16 @@
+CALENDAR TABLE
+
+CREATE TABLE calendar (
+	user_id INTEGER,
+	pin_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+	date DATE NOT NULL,
+	content NOT NULL,
+	pined BOOLEAN NOT NULL DEFAULT 0,
+	FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE INDEX idx_user_id ON calendar(user_id);
+
+
+# DROP INDEX idx_user_id;
+# DROP TABLE calendar;

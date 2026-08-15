@@ -1,0 +1,8 @@
+SAFE TABLE
+
+CREATE TABLE safe (
+	user_id INTEGER NOT NULL,
+	description TEXT NOT NULL,
+	secret TEXT NOT NULL,
+	FOREIGN KEY (user_id) REFERENCES users(id)
+);

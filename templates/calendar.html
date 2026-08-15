@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Calendar
+{% endblock %}
+
+{% block body %}
+    <header>
+        <div class="calendarHTML_date_div">
+            <h1>{{ date[:2] }}/{{ date[3:5] }}/{{ date[6:] }}</h1>
+        </div>
+        <form class="calendarHTML_leave_form" action="/leave_calendar" method="post">
+            <button>
+                <img class="remember_leave_img" src="static/leave.jpg">
+            </button>
+        </form>
+    </header>
+
+    <div>
+        <form class="calendarHTML_form_grid" action="/calendar" method="post">
+            <div class="calendarHTML_input_div">
+                <div class="calendarHTML_inputs">
+                    <input class="calendarHTML_input1" name="month" type="number" min="1" max="12" step="1" placeholder="MM">
+                    <input class="calendarHTML_input2" name="day" type="day" placeholder="DD">
+                    <input class="calendarHTML_input3" name="year" type="number" min="2026" max="2030" step="1" value="2026" placeholder="YY">
+                </div>
+            </div>
+
+            <div class="calendarHTML_content_div">
+                <textarea name="content" rows="10" placeholder="Messege"></textarea>
+            </div>
+
+            <div class="calendarHTML_submit_div">
+                <button type="submit"> add to calendar</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

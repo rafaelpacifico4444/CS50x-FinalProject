@@ -1,0 +1,216 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    ADHD Center
+{% endblock %}
+
+{% block body %}
+    <header>     
+        <div class="top_div_grid_img" style="grid-area: box-h1">
+            <img class="top_div_img" src="static/logo_cs50project.jpg"></img>
+        </div>
+        <div class="top_div_text" style="grid-area: box-h2"><!-- TOP DIV -->
+            <h1>Fix iT</h1>
+        </div>
+        <div class="top_div_grid_a" style="grid-area: box-h3">
+            <a class="top_div_a" href="/login">Logout</a>
+        </div>
+    </header>
+    
+    <main>
+        <div class="middle_div"><!-- MIDDLE DIV-->
+
+
+            <div class="box_calendar_outer" style="grid-area: box-1">
+                <div class="top_calendar_grid">
+                    <div class="_calendar_button">
+                        <form action="/calendar">
+                            <button class="top_calendar_button">
+                                <img class="goals_add_img" src="static/add_yellow.png">
+                            </button>
+                        </form>
+                    </div>
+                    <div><h2>Calendar</h2></div>
+                    <div><img class="top_calendar_img" src="static/calendar_img.jpg"></div>
+                </div>
+
+
+                <div class="calendar_div_hole_grid_content"> <!--DIV QUE UNE OS PINED COM O RESTO DAS DATAS PARA SER A DIV PAI DELAS-->
+                    <div class="calendar_hole_grid_content">
+                        {% for d in date_data %}
+                        <div class="calendar_row_content">
+                            <div class="calendar_content_date">
+                                {{ d.date[:4] }}/{{ d.date[5:7] }}/{{ d.date[8:] }}
+                            </div>
+                            <div class="calendar_content_text">
+                                {% if d.pined %}
+                                    <img class="calendar_content_img" src="static/pin_img.jpg">
+                                {% endif %}
+                                <details>
+                                    <summary> {{ d.content }} </summary>
+
+                                    <div class="delete_and_pin">
+                                        <form action="/delete_calendar" method="post">
+                                            <input name="pin_id" type="hidden" value="{{ d.pin_id }}">
+                                            <button class="delete_and_pin_button" type="submit">
+                                                <img class="calendar_content_img" src="static/trash_img.jpg">
+                                            </button>
+                                        </form>
+                                        
+                                        <form action="/pin_calendar" method="post">
+                                            <input name="pin_id" type="hidden" value="{{ d.pin_id }}">
+                                            <button class="delete_and_pin_button" type="submit">
+                                                {% if d.pined %}
+                                                    <img class="calendar_content_img" src="static/pin_img_red.jpg">
+                                                {% else %}
+                                                    <img class="calendar_content_img" src="static/pin_img_green.jpg">
+                                                {% endif %}
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </details>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="box_goals_outer" style="grid-area: box-2">
+                <div class="goals_main_grid">
+                    <div class="goals_top_header_div">
+                        <h2 class="goals_top_header">Goals</h2>
+                    </div>
+
+                    <div class="goals_side_bar_div">
+
+                    </div>
+                    
+                    <div class="goals_content_div">
+                        <div class="goals_content_grid">
+                            <div class="goals_content_input_box">
+                                <form action="/goals" method="post">
+                                    <div class="goals_content_input_box_grid">
+                                        <input name="title" placeholder="Title">
+                                        <input name="content" placeholder="Goal">
+                                        <button>
+                                            <img class="goals_add_img" src="static/add_yellow.png">
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>    
+                            <div class="goals_content_info">
+                            {% for g in goals_data %}
+                                <div>
+                                    <details class="goals_details">
+                                        <summary class="goals_summary">
+                                            <div class="goals_content_title">
+                                                {{ g.title }}
+                                            </div>
+                                            <div class="goals_content_content">
+                                                {{ g.content }}
+                                            </div>
+                                        </summary>
+                                        <div class="goals_details_inner_div">
+                                            <div class="goals_details_inner_div_buttons">
+                                                <div>
+                                                    <form class="goals_content_edit_form" action="/edit_goals" method="post">
+                                                        <input name="goals_id" type="hidden" value="{{ g.goals_id }}">
+                                                        <input value="{{ g.title }}" name="title" placeholder="New Title">
+                                                        <input value="{{ g.content }}" name="content" placeholder="Edit Goal">
+                                                        <button class="goals_edit_button" type="submit">
+                                                            <img class="goals_button_img" src="static/edit_img.jpg">
+                                                        </button>
+                                                    </form>                           
+                                                </div>
+                                                  <div>
+                                                    <form action="/delete_goals" method="post">
+                                                        <input name="goals_id" type="hidden" value="{{ g.goals_id }}">
+                                                        <button class="goals_edit_button" type="submit">
+                                                            <img class="goals_button_img" src="static/trash_img.jpg">
+                                                        </button>
+                                                    </form>                           
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>
+                            {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="safe_outer_div" id="safe_outer_div" style="grid-area: box-3">
+                <h2 class="safe_h2">Password Manager</h2>
+                <button class="safe_button">
+                    <img class="safe_button_img" src="static/cadeado.png">
+                </button>
+            </div>
+
+
+            <div class="box_remember_outer" style="grid-area: box-4">
+                <div class="remember_main_grid">
+                    
+                    {% if add_clicked %}
+                    <div class="remember_top_grid_clicked">  
+                        <form class="remember_clicked_form" action="/remember" method="post">
+                            <div class="remember_add_clicked_button">
+                                <button>
+                                    <img class="goals_add_img" src="static/add_yellow.png">
+                                </button>
+                            </div>
+                            <div class="remember_add_clicked_input">
+                                <input name="content" type="text" placeholder="Add a Note">
+                            </div>
+                        </form>
+                        <div class="remember_leave_button">
+                            <form class="remember_leave_form" action="/remember_leave_add" method="get">
+                                <button>
+                                    <img class="remember_leave_img" src="static/leave.jpg">
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="remember_top_grid">
+                        <div class="remember_top_grid_add">
+                            <form action="/remember_add" method="get">
+                                <div class="remember_add_button">
+                                    <button>
+                                        <img class="goals_add_img" src="static/add_yellow.png">
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="remember_top_grid_title">
+                            To Remember
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="remember_content_div">
+                    {% for r in remember_data %}
+                        <form action="/delete_remember" method="post">
+                            <div class="remember_content_each_div_grid">
+                                <div class="remember_pin_ench_box">
+                                    <input name="remember_id" type="hidden" value="{{ r.remember_id }}">
+                                    <button class="remember_button_pin" type="submit">
+                                        <img class="remember_pin_img" src="static/pin_png_img3.png">
+                                    </button>
+                                </div>
+                                <div class="remember_content_each_box">{{ r.content }}</div>        
+                            </div>
+                        </form>
+                    {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
