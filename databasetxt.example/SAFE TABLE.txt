@@ -1,8 +1,36 @@
-SAFE TABLE
+SAFE TABLE — versao com cifragem
 
-CREATE TABLE safe (
-	user_id INTEGER NOT NULL,
-	description TEXT NOT NULL,
-	secret TEXT NOT NULL,
-	FOREIGN KEY (user_id) REFERENCES users(id)
-);
+============================================================
+PASSO 1: Recriar a tabela safe com safe_id
+============================================================
+Se ja tiver uma tabela "safe" antiga, rode no sqlite3:
+
+    DROP TABLE safe;
+
+Depois crie a nova:
+
+    CREATE TABLE safe (
+        safe_id    INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        user_id    INTEGER NOT NULL,
+        label      TEXT NOT NULL,
+        ciphertext BLOB NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+
+============================================================
+PASSO 2: Adicionar colunas na tabela users
+============================================================
+(rode uma vez so — ALTER TABLE nao aceita duplicatas)
+
+    ALTER TABLE users ADD COLUMN kdf_salt BLOB;
+    ALTER TABLE users ADD COLUMN kdf_auth_hash BLOB;
+
+============================================================
+Sobre a seguranca:
+- "ciphertext" guarda a senha cifrada com Fernet (AES-128 + HMAC).
+- A chave de cifragem e derivada da senha mestra do usuario via
+  Argon2id + HKDF e NUNCA e salva em disco.
+- "kdf_salt" e o salt aleatorio por usuario para o Argon2id.
+- "kdf_auth_hash" e o hash para validar o desbloqueio sem precisar
+  guardar a senha ou a chave.
+============================================================

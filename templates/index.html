@@ -147,9 +147,66 @@
 
             <div class="safe_outer_div" id="safe_outer_div" style="grid-area: box-3">
                 <h2 class="safe_h2">Password Manager</h2>
-                <button class="safe_button">
-                    <img class="safe_button_img" src="static/cadeado.png">
-                </button>
+
+                {# ---- VAULT TRANCADO ---- #}
+                {% if not session.get("vault_key") or request.args.get("safe_open") != "1" %}
+                <div class="safe_lock_div">
+                    {% if request.args.get("safe_error") == "wrong_password" %}
+                        <p class="safe_error">Wrong password. Try again.</p>
+                    {% endif %}
+                    {% if request.args.get("safe_expired") %}
+                        <p class="safe_error">Session expired. Unlock again.</p>
+                    {% endif %}
+                    <form action="/safe/unlock" method="post" class="safe_unlock_form">
+                        <input class="safe_input" type="password" name="password"
+                               placeholder="Master password" required autocomplete="current-password">
+                        <button class="safe_unlock_button" type="submit">Unlock</button>
+                    </form>
+                </div>
+
+                {# ---- VAULT ABERTO ---- #}
+                {% else %}
+                <div class="safe_open_div">
+                    {% if request.args.get("safe_error") == "missing" %}
+                        <p class="safe_error">Label and password are required.</p>
+                    {% endif %}
+
+                    {# Adicionar nova senha #}
+                    <form class="safe_add_form" action="/safe/add" method="post">
+                        <input class="safe_input" name="label" placeholder="Label (ex: GitHub)" required>
+                        <input class="safe_input" type="password" name="secret"
+                               placeholder="Password" required autocomplete="new-password">
+                        <button class="safe_add_button" type="submit">
+                            <img class="goals_add_img" src="static/add_yellow.png">
+                        </button>
+                    </form>
+
+                    {# Lista de senhas salvas #}
+                    <div class="safe_list">
+                    {% for s in safe_data %}
+                        <div class="safe_row" data-id="{{ s.safe_id }}">
+                            <span class="safe_label">{{ s.label }}</span>
+                            <span class="safe_secret_display" id="secret_{{ s.safe_id }}">••••••••</span>
+                            <button class="safe_reveal_button"
+                                    onclick="revealSecret({{ s.safe_id }}, this)">👁</button>
+                            <form action="/safe/delete" method="post" style="display:inline">
+                                <input type="hidden" name="safe_id" value="{{ s.safe_id }}">
+                                <button class="safe_delete_button" type="submit"
+                                        onclick="return confirm('Delete {{ s.label }}?')">
+                                    <img class="goals_button_img" src="static/trash_img.jpg">
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <p class="safe_empty">No passwords saved yet.</p>
+                    {% endfor %}
+                    </div>
+
+                    <form action="/safe/lock" method="post" style="margin-top:8px">
+                        <button class="safe_lock_button" type="submit">🔒 Lock</button>
+                    </form>
+                </div>
+                {% endif %}
             </div>
 
 

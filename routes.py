@@ -27,7 +27,8 @@ def index():
     goals_data = db.execute("SELECT * FROM goals WHERE user_id = ?", session["user_id"])
     remember_data = db.execute("SELECT * FROM remember WHERE user_id = ?", session["user_id"])
 
-    return render_template("index.html", date_data=date_data, goals_data=goals_data, remember_data=remember_data, add_clicked=add_clicked)
+    safe_data = db.execute("SELECT safe_id, label FROM safe WHERE user_id = ?", session["user_id"])
+    return render_template("index.html", date_data=date_data, goals_data=goals_data, remember_data=remember_data, add_clicked=add_clicked, safe_data=safe_data)
 
 
 
@@ -303,3 +304,165 @@ def logout():
 
 
 
+
+
+
+
+# ===========================================================================
+# PASSWORD MANAGER (vault zero-knowledge)
+# ===========================================================================
+# A chave de cifragem e derivada da senha do usuario via Argon2id + HKDF.
+# Ela NUNCA e salva em disco — so existe na sessao server-side enquanto o
+# vault esta destrancado. Um dump do banco sozinho nao revela nada.
+# ===========================================================================
+
+import base64
+import hashlib
+import hmac
+import secrets as secrets_mod
+from datetime import datetime, timedelta, timezone
+
+from argon2.low_level import hash_secret_raw, Type
+from cryptography.fernet import Fernet, InvalidToken
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from cryptography.hazmat.primitives import hashes
+
+VAULT_LOCK_TIMEOUT = timedelta(minutes=15)
+
+
+# --- helpers de derivacao de chave ---
+
+def _stretch(password: str, salt: bytes) -> bytes:
+    """Argon2id: lento de proposito, resistente a forca bruta em GPU."""
+    return hash_secret_raw(
+        secret=password.encode(),
+        salt=salt,
+        time_cost=3,
+        memory_cost=64 * 1024,  # 64 MB
+        parallelism=2,
+        hash_len=32,
+        type=Type.ID,
+    )
+
+
+def _derive(master: bytes, info: bytes) -> bytes:
+    return HKDF(algorithm=hashes.SHA256(), length=32, salt=None, info=info).derive(master)
+
+
+def _fernet(raw_key: bytes) -> Fernet:
+    return Fernet(base64.urlsafe_b64encode(raw_key))
+
+
+# --- decorator: vault precisa estar destrancado ---
+
+def vault_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        key = session.get("vault_key")
+        unlocked_at = session.get("vault_unlocked_at")
+        if not key or not unlocked_at:
+            return redirect(url_for("main.index") + "?safe_locked=1")
+        if datetime.now(timezone.utc) - datetime.fromisoformat(unlocked_at) > VAULT_LOCK_TIMEOUT:
+            session.pop("vault_key", None)
+            session.pop("vault_unlocked_at", None)
+            return redirect(url_for("main.index") + "?safe_expired=1")
+        return f(*args, **kwargs)
+    return decorated
+
+
+# --- rotas ---
+
+@app_bp.route("/safe/unlock", methods=["POST"])
+@login_required
+def safe_unlock():
+    """Verifica a senha, deriva a chave de cifragem e guarda em sessao."""
+    password = request.form.get("password", "")
+    user = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])
+    if not user:
+        return redirect("/logout")
+    user = user[0]
+
+    # Se o usuario ainda nao tem salt (primeiro unlock), gera e salva
+    salt = user.get("kdf_salt")
+    if not salt:
+        salt = secrets_mod.token_bytes(16)
+        db.execute("UPDATE users SET kdf_salt = ? WHERE id = ?", salt, session["user_id"])
+    elif isinstance(salt, str):
+        salt = salt.encode("latin-1")  # compatibilidade cs50.SQL
+
+    master = _stretch(password, salt)
+    auth_key = _derive(master, b"auth")
+    auth_hash = hashlib.sha256(auth_key).digest()
+
+    # Valida contra o hash guardado no banco
+    stored = user.get("kdf_auth_hash")
+    if stored is None:
+        # Primeiro unlock: registra o hash
+        db.execute("UPDATE users SET kdf_auth_hash = ? WHERE id = ?",
+                   auth_hash, session["user_id"])
+    else:
+        if isinstance(stored, str):
+            stored = stored.encode("latin-1")
+        if not hmac.compare_digest(auth_hash, stored):
+            return redirect(url_for("main.index") + "?safe_error=wrong_password")
+
+    enc_key = _derive(master, b"encrypt")
+    session["vault_key"] = base64.b64encode(enc_key).decode()
+    session["vault_unlocked_at"] = datetime.now(timezone.utc).isoformat()
+    return redirect(url_for("main.index") + "?safe_open=1")
+
+
+@app_bp.route("/safe/lock", methods=["POST"])
+@login_required
+def safe_lock():
+    session.pop("vault_key", None)
+    session.pop("vault_unlocked_at", None)
+    return redirect(url_for("main.index"))
+
+
+@app_bp.route("/safe/add", methods=["POST"])
+@login_required
+@vault_required
+def safe_add():
+    label = request.form.get("label", "").strip()
+    secret = request.form.get("secret", "")
+    if not label or not secret:
+        return redirect(url_for("main.index") + "?safe_open=1&safe_error=missing")
+    raw_key = base64.b64decode(session["vault_key"])
+    ciphertext = _fernet(raw_key).encrypt(secret.encode())
+    db.execute("INSERT INTO safe (user_id, label, ciphertext) VALUES (?, ?, ?)",
+               session["user_id"], label, ciphertext)
+    return redirect(url_for("main.index") + "?safe_open=1")
+
+
+@app_bp.route("/safe/delete", methods=["POST"])
+@login_required
+@vault_required
+def safe_delete():
+    safe_id = request.form.get("safe_id")
+    if safe_id:
+        db.execute("DELETE FROM safe WHERE safe_id = ? AND user_id = ?",
+                   safe_id, session["user_id"])
+    return redirect(url_for("main.index") + "?safe_open=1")
+
+
+@app_bp.route("/safe/reveal", methods=["POST"])
+@login_required
+@vault_required
+def safe_reveal():
+    """Devolve o segredo decifrado como JSON para o JS mostrar inline."""
+    from flask import jsonify as _jsonify
+    safe_id = request.form.get("safe_id")
+    rows = db.execute("SELECT ciphertext FROM safe WHERE safe_id = ? AND user_id = ?",
+                      safe_id, session["user_id"])
+    if not rows:
+        return _jsonify({"error": "not found"}), 404
+    raw_key = base64.b64decode(session["vault_key"])
+    ct = rows[0]["ciphertext"]
+    if isinstance(ct, str):
+        ct = ct.encode("latin-1")
+    try:
+        secret = _fernet(raw_key).decrypt(ct).decode()
+    except InvalidToken:
+        return _jsonify({"error": "decrypt failed"}), 500
+    return _jsonify({"secret": secret})

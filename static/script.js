@@ -92,3 +92,33 @@
 // });
 
 
+
+
+// Reveal/hide de senha do vault
+async function revealSecret(safeId, btn) {
+    const display = document.getElementById("secret_" + safeId);
+    if (display.dataset.revealed === "1") {
+        display.textContent = "••••••••";
+        display.dataset.revealed = "0";
+        btn.textContent = "👁";
+        return;
+    }
+    btn.disabled = true;
+    const form = new FormData();
+    form.append("safe_id", safeId);
+    try {
+        const res = await fetch("/safe/reveal", { method: "POST", body: form });
+        const data = await res.json();
+        if (data.secret) {
+            display.textContent = data.secret;
+            display.dataset.revealed = "1";
+            btn.textContent = "🙈";
+        } else {
+            display.textContent = "[error]";
+        }
+    } catch (e) {
+        display.textContent = "[error]";
+    } finally {
+        btn.disabled = false;
+    }
+}
